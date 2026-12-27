@@ -1,18 +1,16 @@
 pluginManagement {
-    resolutionStrategy {
-        eachPlugin {
-            if (requested.id.id == 'com.gtnewhorizons.retrofuturagradle') {
-                useModule('com.gtnewhorizons:retrofuturagradle:1.4.2')
-            }
-        }
-    }
-
     repositories {
         maven {
+            name = 'GTNH Maven'
             url = 'https://nexus.gtnewhorizons.com/repository/public/'
+            mavenContent {
+                includeGroupByRegex('com\\.gtnewhorizons\\..+')
+                includeGroup('com.gtnewhorizons')
+            }
         }
         gradlePluginPortal()
         mavenCentral()
+        mavenLocal()
     }
 }
 
