@@ -1,0 +1,63 @@
+package ru.vmod;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.settings.KeyBinding;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.fml.common.network.FMLNetworkEvent;
+import org.lwjgl.input.Keyboard;
+
+public class Client {
+    static final KeyBinding MENU = new KeyBinding("Меню голоса", Keyboard.KEY_V, "VMod");
+    static final KeyBinding TALK = new KeyBinding("Говорить", Keyboard.KEY_N, "VMod");
+    static final KeyBinding RADIO = new KeyBinding("Рация", Keyboard.KEY_B, "VMod");
+    static volatile boolean micOn = true, byVoice = false, talking, radio;
+    static String group = "";
+    static int freq = 1;
+    private boolean joined;
+    private int hang;
+
+    static void init() {
+        ClientRegistry.registerKeyBinding(MENU);
+        ClientRegistry.registerKeyBinding(TALK);
+        ClientRegistry.registerKeyBinding(RADIO);
+        MinecraftForge.EVENT_BUS.register(new Client());
+        Audio.startMic();
+    }
+
+    static void sync() {
+        VMod.NET.sendToServer(new Packets.Ctrl(group, freq));
+    }
+
+    private static int silence = 100;
+
+    static void onFrame(byte[] pcm) {
+        silence = Audio.level(pcm) > 1500 ? 0 : silence + 1;
+        boolean send = micOn && (radio || talking || byVoice && silence < 10);
+        if (!send) return;
+        Packets.Voice v = new Packets.Voice(radio, Audio.encode(pcm));
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.addScheduledTask(() -> {
+            if (mc.getConnection() != null) VMod.NET.sendToServer(v);
+        });
+    }
+
+    @SubscribeEvent
+    public void tick(TickEvent.ClientTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        talking = mc.currentScreen == null && TALK.isKeyDown();
+        radio = mc.currentScreen == null && RADIO.isKeyDown();
+        if (mc.player == null) return;
+        if (!joined && ++hang > 40) { joined = true; sync(); }
+        if (MENU.isPressed()) mc.displayGuiScreen(new Menu());
+    }
+
+    @SubscribeEvent
+    public void leave(FMLNetworkEvent.ClientDisconnectionFromServerEvent e) {
+        joined = false;
+        hang = 0;
+    }
+}

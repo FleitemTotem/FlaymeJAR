@@ -1,0 +1,41 @@
+Initialized native services in: /data/data/com.termux/files/home/.gradle/native
+Received JVM installation metadata from '/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk': {JAVA_HOME=/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk, JAVA_VERSION=21.0.13.1, JAVA_VENDOR=Termux, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.13.1, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.13.1, VM_VENDOR=Termux, OS_ARCH=aarch64}
+The client will now receive all logging from the daemon (pid: 25220). The daemon log file: /data/data/com.termux/files/home/.gradle/daemon/8.8/daemon-25220.out.log
+Starting 2nd build in daemon [uptime: 2 mins 34.588 secs, performance: 99%, GC rate: 0.00/s, heap usage: 2% of 512 MiB, non-heap usage: 17% of 384 MiB]
+Using 8 worker leases.
+Watching the file system is configured to be enabled if available
+File system watching is inactive
+Starting Build
+Settings evaluated using settings file '/storage/emulated/0/Download/termo/settings.gradle'.
+Projects loaded. Root project using build file '/storage/emulated/0/Download/termo/build.gradle'.
+Included projects: [root project 'vmod']
+
+> Configure project :
+Evaluating root project 'vmod' using build file '/storage/emulated/0/Download/termo/build.gradle'.
+Resource missing. [HTTP GET: https://nexus.gtnewhorizons.com/repository/public/com/gtnewhorizons/retrofuturagradle/com.gtnewhorizons.retrofuturagradle.gradle.plugin/1.4.2/com.gtnewhorizons.retrofuturagradle.gradle.plugin-1.4.2.pom]
+Resource missing. [HTTP GET: https://repo.maven.apache.org/maven2/com/gtnewhorizons/retrofuturagradle/com.gtnewhorizons.retrofuturagradle.gradle.plugin/1.4.2/com.gtnewhorizons.retrofuturagradle.gradle.plugin-1.4.2.pom]
+Resource missing. [HTTP GET: https://repo.maven.apache.org/maven2/com/gtnewhorizons/retrofuturagradle/com.gtnewhorizons.retrofuturagradle.gradle.plugin/1.4.2/com.gtnewhorizons.retrofuturagradle.gradle.plugin-1.4.2.pom]
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '/storage/emulated/0/Download/termo/build.gradle' line: 3
+
+* What went wrong:
+Plugin [id: 'com.gtnewhorizons.retrofuturagradle', version: '1.4.2'] was not found in any of the following sources:
+
+- Gradle Core Plugins (plugin is not in 'org.gradle' namespace)
+- Included Builds (No included builds contain this plugin)
+- Plugin Repositories (could not resolve plugin artifact 'com.gtnewhorizons.retrofuturagradle:com.gtnewhorizons.retrofuturagradle.gradle.plugin:1.4.2')
+  Searched in the following repositories:
+    maven(https://nexus.gtnewhorizons.com/repository/public/)
+    Gradle Central Plugin Repository
+    MavenRepo
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 22s
