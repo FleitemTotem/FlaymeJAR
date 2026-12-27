@@ -9,7 +9,7 @@ pluginManagement {
 
     repositories {
         maven {
-            url = 'https://nexus.gtnewhorizons.com/repository/releases/'
+            url = 'https://nexus.gtnewhorizons.com/repository/public/'
         }
         gradlePluginPortal()
         mavenCentral()
